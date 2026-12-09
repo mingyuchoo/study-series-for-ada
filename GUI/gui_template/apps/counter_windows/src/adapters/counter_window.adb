@@ -18,29 +18,29 @@ package body Counter_Window is
       use Counter_Actions;
       use type Count;
 
-      Window : GWindows.Windows.Main.Main_Window_Type;
-      Heading_Label : GWindows.Static_Controls.Label_Type;
-      Subtitle_Label : GWindows.Static_Controls.Label_Type;
-      Caption_Label : GWindows.Static_Controls.Label_Type;
-      Count_Label : GWindows.Static_Controls.Label_Type;
-      Range_Label : GWindows.Static_Controls.Label_Type;
-      Status_Label : GWindows.Static_Controls.Label_Type;
+      Window           : GWindows.Windows.Main.Main_Window_Type;
+      Heading_Label    : GWindows.Static_Controls.Label_Type;
+      Subtitle_Label   : GWindows.Static_Controls.Label_Type;
+      Caption_Label    : GWindows.Static_Controls.Label_Type;
+      Count_Label      : GWindows.Static_Controls.Label_Type;
+      Range_Label      : GWindows.Static_Controls.Label_Type;
+      Status_Label     : GWindows.Static_Controls.Label_Type;
       Increment_Button : GWindows.Buttons.Owner_Drawn.Owner_Drawn_Button_Type;
-      Reset_Button : GWindows.Buttons.Button_Type;
-      Body_Font : GWindows.Drawing_Objects.Font_Type;
-      Heading_Font : GWindows.Drawing_Objects.Font_Type;
-      Count_Font : GWindows.Drawing_Objects.Font_Type;
-      Small_Font : GWindows.Drawing_Objects.Font_Type;
-      Canvas : GWindows.Drawing.Canvas_Type;
-      Pixels_Per_Inch : Positive := 96;
-      Value : Count := Initial_Count;
+      Reset_Button     : GWindows.Buttons.Button_Type;
+      Body_Font        : GWindows.Drawing_Objects.Font_Type;
+      Heading_Font     : GWindows.Drawing_Objects.Font_Type;
+      Count_Font       : GWindows.Drawing_Objects.Font_Type;
+      Small_Font       : GWindows.Drawing_Objects.Font_Type;
+      Canvas           : GWindows.Drawing.Canvas_Type;
+      Pixels_Per_Inch  : Positive := 96;
+      Value            : Count := Initial_Count;
 
-      function Scaled (Pixels : Integer) return Integer is
-        (Pixels * Pixels_Per_Inch / 96);
+      function Scaled (Pixels : Integer) return Integer
+      is (Pixels * Pixels_Per_Inch / 96);
 
-      function Count_Text return GWindows.GString is
-        (GWindows.GStrings.To_GString_From_String
-           (Ada.Strings.Fixed.Trim (Value'Image, Ada.Strings.Left)));
+      function Count_Text return GWindows.GString
+      is (GWindows.GStrings.To_GString_From_String
+            (Ada.Strings.Fixed.Trim (Value'Image, Ada.Strings.Left)));
 
       procedure Dispatch (Event : Action) is
       begin
@@ -59,23 +59,25 @@ package body Counter_Window is
       end Dispatch;
 
       procedure Paint_Increment
-        (Control : in out GWindows.Base.Base_Window_Type'Class;
+        (Control       : in out GWindows.Base.Base_Window_Type'Class;
          Button_Canvas : in out GWindows.Drawing.Canvas_Type;
-         Area : GWindows.Types.Rectangle_Type;
-         Selected : Boolean;
-         Focused : Boolean)
+         Area          : GWindows.Types.Rectangle_Type;
+         Selected      : Boolean;
+         Focused       : Boolean)
       is
          use GWindows.Colors;
          use GWindows.Drawing;
 
          Background : constant Color_Type :=
-           (if not Control.Enabled then To_Color (226, 232, 240)
-            elsif Selected then To_Color (30, 64, 175)
+           (if not Control.Enabled
+            then To_Color (226, 232, 240)
+            elsif Selected
+            then To_Color (30, 64, 175)
             else To_Color (37, 99, 235));
          Foreground : constant Color_Type :=
            (if Control.Enabled then White else To_Color (100, 116, 139));
-         Brush : GWindows.Drawing_Objects.Brush_Type;
-         Text_Size : GWindows.Types.Size_Type;
+         Brush      : GWindows.Drawing_Objects.Brush_Type;
+         Text_Size  : GWindows.Types.Size_Type;
       begin
          GWindows.Drawing_Objects.Create_Solid_Brush (Brush, Background);
          Fill_Rectangle (Button_Canvas, Area, Brush);
@@ -92,19 +94,25 @@ package body Counter_Window is
             GWindows.Drawing_Objects.Create_Solid_Brush (Brush, White);
             Frame_Rectangle
               (Button_Canvas,
-               (Area.Left + Scaled (4), Area.Top + Scaled (4),
-                Area.Right - Scaled (4), Area.Bottom - Scaled (4)),
+               (Area.Left + Scaled (4),
+                Area.Top + Scaled (4),
+                Area.Right - Scaled (4),
+                Area.Bottom - Scaled (4)),
                Brush);
          end if;
       end Paint_Increment;
 
-      procedure Increment_Click (Sender : in out GWindows.Base.Base_Window_Type'Class) is
+      procedure Increment_Click
+        (Sender : in out GWindows.Base.Base_Window_Type'Class)
+      is
          pragma Unreferenced (Sender);
       begin
          Dispatch (Increment);
       end Increment_Click;
 
-      procedure Reset_Click (Sender : in out GWindows.Base.Base_Window_Type'Class) is
+      procedure Reset_Click
+        (Sender : in out GWindows.Base.Base_Window_Type'Class)
+      is
          pragma Unreferenced (Sender);
       begin
          Dispatch (Reset);
@@ -115,33 +123,86 @@ package body Counter_Window is
       Pixels_Per_Inch := GWindows.Drawing.X_Pixels_Per_Inch (Canvas);
       Window.Client_Area_Size (Scaled (420), Scaled (410));
       Window.Keyboard_Support (True);
-      GWindows.Drawing_Objects.Create_Font (Body_Font, "Segoe UI", -Scaled (16));
       GWindows.Drawing_Objects.Create_Font
-        (Heading_Font, "Segoe UI", -Scaled (28), GWindows.Drawing_Objects.FW_SEMIBOLD);
+        (Body_Font, "Segoe UI", -Scaled (16));
       GWindows.Drawing_Objects.Create_Font
-        (Count_Font, "Segoe UI", -Scaled (76), GWindows.Drawing_Objects.FW_SEMIBOLD);
-      GWindows.Drawing_Objects.Create_Font (Small_Font, "Segoe UI", -Scaled (14));
+        (Heading_Font,
+         "Segoe UI",
+         -Scaled (28),
+         GWindows.Drawing_Objects.FW_SEMIBOLD);
+      GWindows.Drawing_Objects.Create_Font
+        (Count_Font,
+         "Segoe UI",
+         -Scaled (76),
+         GWindows.Drawing_Objects.FW_SEMIBOLD);
+      GWindows.Drawing_Objects.Create_Font
+        (Small_Font, "Segoe UI", -Scaled (14));
       GWindows.Static_Controls.Create
-        (Heading_Label, Window, "Counter", Scaled (28), Scaled (24), Scaled (364), Scaled (40));
+        (Heading_Label,
+         Window,
+         "Counter",
+         Scaled (28),
+         Scaled (24),
+         Scaled (364),
+         Scaled (40));
       GWindows.Static_Controls.Create
-        (Subtitle_Label, Window, "A little focus. One step at a time.",
-         Scaled (28), Scaled (68), Scaled (364), Scaled (24));
+        (Subtitle_Label,
+         Window,
+         "A little focus. One step at a time.",
+         Scaled (28),
+         Scaled (68),
+         Scaled (364),
+         Scaled (24));
       GWindows.Static_Controls.Create
-        (Caption_Label, Window, "CURRENT COUNT", Scaled (28), Scaled (116),
-         Scaled (364), Scaled (22), Alignment => GWindows.Static_Controls.Center);
-      GWindows.Static_Controls.Create
-        (Count_Label, Window, Count_Text, Scaled (28), Scaled (140), Scaled (364), Scaled (92),
+        (Caption_Label,
+         Window,
+         "CURRENT COUNT",
+         Scaled (28),
+         Scaled (116),
+         Scaled (364),
+         Scaled (22),
          Alignment => GWindows.Static_Controls.Center);
       GWindows.Static_Controls.Create
-        (Range_Label, Window, "0 - 999", Scaled (28), Scaled (240),
-         Scaled (364), Scaled (22), Alignment => GWindows.Static_Controls.Center);
-      Increment_Button.Create
-        (Window, "&Increment +1", Scaled (28), Scaled (290), Scaled (244), Scaled (48));
-      Reset_Button.Create
-        (Window, "&Reset", Scaled (284), Scaled (290), Scaled (108), Scaled (48));
+        (Count_Label,
+         Window,
+         Count_Text,
+         Scaled (28),
+         Scaled (140),
+         Scaled (364),
+         Scaled (92),
+         Alignment => GWindows.Static_Controls.Center);
       GWindows.Static_Controls.Create
-        (Status_Label, Window, "Ready when you are.", Scaled (28), Scaled (354),
-         Scaled (364), Scaled (44), Alignment => GWindows.Static_Controls.Center);
+        (Range_Label,
+         Window,
+         "0 - 999",
+         Scaled (28),
+         Scaled (240),
+         Scaled (364),
+         Scaled (22),
+         Alignment => GWindows.Static_Controls.Center);
+      Increment_Button.Create
+        (Window,
+         "&Increment +1",
+         Scaled (28),
+         Scaled (290),
+         Scaled (244),
+         Scaled (48));
+      Reset_Button.Create
+        (Window,
+         "&Reset",
+         Scaled (284),
+         Scaled (290),
+         Scaled (108),
+         Scaled (48));
+      GWindows.Static_Controls.Create
+        (Status_Label,
+         Window,
+         "Ready when you are.",
+         Scaled (28),
+         Scaled (354),
+         Scaled (364),
+         Scaled (44),
+         Alignment => GWindows.Static_Controls.Center);
       Heading_Label.Set_Font (Heading_Font);
       Subtitle_Label.Set_Font (Body_Font);
       Caption_Label.Set_Font (Small_Font);
