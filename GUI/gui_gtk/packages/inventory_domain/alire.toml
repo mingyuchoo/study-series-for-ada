@@ -1,0 +1,7 @@
+name = "inventory_domain"
+description = "Pure SPARK inventory domain types, invariants, and CRUD store"
+version = "0.1.0-dev"
+authors = ["MINGYUCHOO"]
+maintainers = ["MINGYUCHOO <mingyuchoo@gmail.com>"]
+licenses = "MIT"
+project-files = ["inventory_domain.gpr"]

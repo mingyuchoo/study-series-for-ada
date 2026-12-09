@@ -1,0 +1,12 @@
+**/obj/
+**/bin/
+**/lib/
+**/alire/
+**/config/
+**/*.ali
+**/*.o
+**/*.bexch
+**/*.stderr
+**/*.stdout
+inventory_data.csv
+.DS_Store

@@ -1,0 +1,13 @@
+name = "inventory_application"
+description = "Pure SPARK inventory management use cases and filtering"
+version = "0.1.0-dev"
+authors = ["MINGYUCHOO"]
+maintainers = ["MINGYUCHOO <mingyuchoo@gmail.com>"]
+licenses = "MIT"
+project-files = ["inventory_application.gpr"]
+
+[[depends-on]]
+inventory_domain = "~0.1.0"
+
+[[pins]]
+inventory_domain = { path = "../inventory_domain" }

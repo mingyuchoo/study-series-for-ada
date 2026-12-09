@@ -1,0 +1,19 @@
+with "gtkada.gpr";
+with "inventory_application.gpr";
+with "inventory_domain.gpr";
+
+project Inventory_Gtk is
+   for Source_Dirs use ("src");
+   for Object_Dir use "obj/app";
+   for Exec_Dir use "bin";
+   for Main use ("main.adb");
+   for Create_Missing_Dirs use "True";
+
+   package Builder is
+      for Executable ("main.adb") use "inventory_gtk";
+   end Builder;
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata");
+   end Compiler;
+end Inventory_Gtk;

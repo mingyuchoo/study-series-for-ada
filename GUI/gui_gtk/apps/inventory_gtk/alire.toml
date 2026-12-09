@@ -1,0 +1,20 @@
+name = "inventory_gtk"
+description = "Cross-platform GtkAda inventory management CRUD demo app"
+version = "0.1.0-dev"
+authors = ["MINGYUCHOO"]
+maintainers = ["MINGYUCHOO <mingyuchoo@gmail.com>"]
+licenses = "MIT"
+executables = ["inventory_gtk"]
+project-files = ["inventory_gtk.gpr"]
+
+[[depends-on]]
+inventory_domain = "~0.1.0"
+inventory_application = "~0.1.0"
+gtkada = "^26.0.0"
+# gtkada 26.0.0 triggers an anonymous access conversion error on GNAT 16+
+# (fixed upstream in GtkAda 27.1). Constrain gnat to <16 for Alire index builds.
+gnat = ">=13 & <16"
+
+[[pins]]
+inventory_domain = { path = "../../packages/inventory_domain" }
+inventory_application = { path = "../../packages/inventory_application" }
